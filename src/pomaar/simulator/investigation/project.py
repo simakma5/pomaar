@@ -2,10 +2,10 @@
 The AEDT project of the bistaticity investigation and the folders of its products.
 
 * `PROJECT_PATH`: the parametric-beam scenes,
-  ~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt (a copy of
-  ~/Projects/AEDT/bistaticity-analysis/bistaticity_analysis.aedt with the investigation's
-  designs). The AEDT-side scripts attach to the live GUI session through `open_project`, which
-  opens the project there if needed; their `--project` (`add_project_argument`) takes another.
+  ~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt (the reference
+  scene `BistaticityAnalysis` and the investigation's designs). The AEDT-side scripts attach to
+  the live GUI session through `open_project`, which opens the project there if needed; their
+  `--project` (`add_project_argument`) takes another.
 * <exports>, `EXPORTS_DIR`: data/interim/bistaticity/parametric_beams, the .npz exports and,
   in logs/, the run logs.
 * <results>, `RESULTS_DIR`: data/processed/bistaticity/parametric_beams, the summaries, the

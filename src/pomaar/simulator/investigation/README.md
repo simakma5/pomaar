@@ -58,7 +58,7 @@ limitations are listed in the log's "Limitations" section.
 
 | What | Where | Tracked |
 | --- | --- | --- |
-| AEDT project (16 designs, 18 GB with results) | `~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt` (`project.PROJECT_PATH`; `--project` takes another) | no |
+| AEDT project (17 designs, 20 GB with results) | `~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt` (`project.PROJECT_PATH`; `--project` takes another) | no |
 | Exports (.npz) and run logs (`logs/`) | `data/interim/bistaticity/parametric_beams/` (`EXPORTS_DIR`) | no |
 | Results: `summary/`, `pairs/`, `single_pol_power_only/`, `scaling/`, `rx_aim/` (figures and CSVs), `per_export/` (per-export analyses) | `data/processed/bistaticity/parametric_beams/` (`RESULTS_DIR`) | no |
 | Presentation figures, outline and slide-deck source (`slides.py`; horn-cluster analyses in `horn_cluster_*/`; the deck's source in `slides/`) | `reports/bistaticity-analysis/` | yes |

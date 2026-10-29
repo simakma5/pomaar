@@ -551,6 +551,10 @@ folder (`<sandbox>/...` in older entries), which no longer exists.
   inside the bistatic-angle study; A's powers now always come from the same Tx-Rx pair as B's.
   Deleted the exports `MultiRxTrihedral_rxAim0_targetRoll{270,315}` (only for the dropped
   reconstruction; the solutions stay in the AEDT project as `Rx0Roll270Sweep`/`Rx0Roll315Sweep`).
+* Clean-up of `~/Projects/AEDT/`: deleted `sandbox-sbr/` (early `sbr_simulator` test copy) and
+  `bistaticity-analysis/` (the original one-design scene, kept as `BistaticityAnalysis` in the
+  investigation project); deleted the `MultiRxTrihedral` solutions at roll 270 and 315 deg (64
+  variations) and their setups `Rx0Roll270Sweep`/`Rx0Roll315Sweep` (project 22 -> 20 GB).
 
 ## Distillation (for the task note)
 
