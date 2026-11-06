@@ -9,13 +9,13 @@ from pathlib import Path
 
 from ansys.aedt.core import Hfss
 
-from pomaar.config import INTERIM_DATA_DIR
+from pomaar.config import AEDT_PROJECTS_DIR, INTERIM_DATA_DIR
 from pomaar.simulator.hfss_array_builder import connect_live_session
 
 VALIDATION_DIR = INTERIM_DATA_DIR / "validation"
 PROJECT_NAME = "mimo_polarimetry_validation"
-PROJECT_PATH = Path.home() / "Projects/AEDT/mimo-polarimetry-validation" / f"{PROJECT_NAME}.aedt"
-ORIGINALS = [Path.home() / "Projects/AEDT/mimo-polarimetry/mimo_polarimetry.aedt"]
+PROJECT_PATH = AEDT_PROJECTS_DIR / "mimo-polarimetry-validation" / f"{PROJECT_NAME}.aedt"
+ORIGINALS = [AEDT_PROJECTS_DIR / "mimo-polarimetry/mimo_polarimetry.aedt"]
 
 
 def open_validation(design=None):

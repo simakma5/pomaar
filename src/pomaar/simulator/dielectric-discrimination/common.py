@@ -13,13 +13,9 @@ folders and the target materials.
   sources are discussed in investigation_log.md ("Materials").
 """
 
-from pathlib import Path
+from pomaar.config import AEDT_PROJECTS_DIR, INTERIM_DATA_DIR, PROCESSED_DATA_DIR
 
-from pomaar.config import INTERIM_DATA_DIR, PROCESSED_DATA_DIR
-
-PROJECT_PATH = (
-    Path.home() / "Projects/AEDT/dielectric-discrimination/dielectric_discrimination.aedt"
-)
+PROJECT_PATH = AEDT_PROJECTS_DIR / "dielectric-discrimination/dielectric_discrimination.aedt"
 REFERENCE_DESIGN = "Cylinder"
 EXPORTS_DIR = INTERIM_DATA_DIR / "dielectric_discrimination"
 RESULTS_DIR = PROCESSED_DATA_DIR / "dielectric_discrimination"

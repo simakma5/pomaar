@@ -20,12 +20,10 @@ from pathlib import Path
 
 from ansys.aedt.core import Hfss
 
-from pomaar.config import INTERIM_DATA_DIR, PROCESSED_DATA_DIR
+from pomaar.config import AEDT_PROJECTS_DIR, INTERIM_DATA_DIR, PROCESSED_DATA_DIR
 from pomaar.simulator.hfss_array_builder import connect_live_session, require_designs
 
-PROJECT_PATH = (
-    Path.home() / "Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt"
-)
+PROJECT_PATH = AEDT_PROJECTS_DIR / "bistaticity-parametric-beams/bistaticity_parametric_beams.aedt"
 EXPORTS_DIR = INTERIM_DATA_DIR / "bistaticity" / "parametric_beams"
 RESULTS_DIR = PROCESSED_DATA_DIR / "bistaticity" / "parametric_beams"
 ANALYSIS_DIR = RESULTS_DIR / "per_export"

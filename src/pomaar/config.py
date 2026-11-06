@@ -16,6 +16,9 @@ EXTERNAL_DATA_DIR = DATA_DIR / "external"
 REPORTS_DIR = PROJ_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
+# AEDT projects (separate repository, mounted into the ansys-vnc container at the same path)
+AEDT_PROJECTS_DIR = Path.home() / "Projects" / "AEDT"
+
 # If you ever need to debug paths:
 if __name__ == "__main__":
     print(f"Project root is: {PROJ_ROOT}")
