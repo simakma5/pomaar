@@ -10,13 +10,20 @@ cookiecutter-data-science layout. The active code is the HFSS / SBR+ simulation 
 rules. `reports/research-proposal/` is a LaTeX document (latexmk with lualatex and biber). `data/`
 is gitignored except for its folder structure (`reports/` is for actual reports only).
 AEDT projects live outside the repository in `~/Projects/AEDT/`.
-`src/pomaar/simulator/investigation/` is the bistaticity investigation with idealized
-parametric-beam antennas. It holds the scripts, the log, the findings and a README (scope, where
-everything lives). Its project is
-`~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt` (paths in
-`project.py`). Its exports go to `data/interim/bistaticity/parametric_beams/` and its figures
-and CSVs to `data/processed/bistaticity/parametric_beams/`; the `parametric_beams` layer sets
-them apart from the full-wave results.
+`src/pomaar/simulator/investigations/` holds one folder per SBR+ investigation, each with its
+scripts, log and findings, its AEDT project and data folders set in `project.py` (or
+`common.py`); `investigations/README.md` is the index. Logic that two investigations share does
+not live in either: it goes to `src/pomaar/simulator/tools/` (below). The investigations:
+
+* `bistaticity/`: idealized parametric-beam antennas, project
+  `~/Projects/AEDT/bistaticity-parametric-beams/bistaticity_parametric_beams.aedt`, exports in
+  `data/interim/bistaticity/parametric_beams/`, figures and CSVs in
+  `data/processed/bistaticity/parametric_beams/` (the `parametric_beams` layer sets them apart
+  from the full-wave results);
+* `dielectric_discrimination/`: smooth dielectric cylinder against PEC, project
+  `~/Projects/AEDT/dielectric-discrimination/`, data in `data/*/dielectric_discrimination/`;
+* `ula_comparison/`: X-band MIMO ULA, inline against elevation-stacked layout, project
+  `~/Projects/AEDT/ula_comparison/`, data in `data/*/ula_comparison/`.
 
 ## Commands
 
@@ -28,7 +35,7 @@ them apart from the full-wave results.
 * `uv run --with pytest python -m pytest tests` runs the pure-NumPy processor, scene-frame,
   template-planning, setup/sweep-helper and layout-generator tests. Nothing that talks to AEDT has
   tests; verify it against a running AEDT (below), e.g. with the harness and test plan in
-  `src/pomaar/simulator/investigation/validation/` (on a copy of the project).
+  `src/pomaar/simulator/validation/` (on a copy of the project).
 * `python src/pomaar/simulator/layouts/generate_<topology>.py --unit-cell <Design> [--help]`
   writes `<Design>_<topology>.yaml` next to the script (`-o` elsewhere). The shipped YAMLs are
   bound to `ApertureCoupledPatch`; the simulator README lists the exact commands.
@@ -63,8 +70,12 @@ ansys-vnc solve <project.aedt> Design:Nominal:Setup   # headless batch solve
   under a telling name, never in `data/`), or, when the user agrees, build sandbox designs in it
   from layouts with a distinct file stem (e.g. `sandbox_*.yaml`), which gives distinct array
   design names. The builder saves the project.
-* **Agent tools and scratch space.** `src/pomaar/agent/` holds read-only session tools
-  (`list_projects`, `inspect_design PROJECT DESIGN ...`) and X11 helpers for the VNC display
+* **Simulator tools and scratch space.** `src/pomaar/simulator/tools/` holds what works with
+  the live session in general: the session helpers (`session.open_project`, `reopen_project`,
+  `release`), building blocks of hand-built SBR+ scenes (`sbr_scene`: `replace_design`, CSs,
+  parametric beams, the receiver ladder, Tx/Rx pairs, setup, mesh), `values.aedt_value`,
+  read-only session tools (`list_projects`, `inspect_design PROJECT DESIGN ...`), the generic
+  `sweep.py`/`mesh.py`/`reopen.py` (`--project` required) and X11 helpers for the VNC display
   (window list, screenshot, click, the 'file in use' dialog watcher; `uv sync --extra x11`); see
   its README. Throwaway output (logs, screenshots, test exports and layouts) goes to `sandbox/`
   at the repository root, which is gitignored except for its `.gitkeep`.
@@ -235,7 +246,7 @@ presets. The numbered `STEP` comments in the code are the map:
 * **Deleted designs keep their result files open.** Re-creating a design under the name of one
   deleted in the same session (even renamed first) blocks AEDT on a modal "The file
   <design>.asol_priv is in use - do you want to wait?". Save, close and reopen the project in
-  between, as `sbr_simulator` and `investigation/project.reopen_project` do.
+  between, as `sbr_simulator` and `tools/session.reopen_project` do.
 * **Opening a design by name creates it.** PyAEDT's `Hfss(project, design=name)` silently
   inserts an empty design when `name` does not exist; check first with
   `hfss_array_builder.require_designs`.

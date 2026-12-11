@@ -19,11 +19,13 @@ from pomaar.simulator.polarimetry_processor import (
     calibrate_with_sphere,
     channel_powers,
     check_complete_sweep,
+    circular_basis_matrix,
     cloude_pottier,
     coherency_matrix,
     complex_from_db_deg,
     copolar_ratio,
     diagonal_basis_matrix,
+    full_power_only_pauli_powers,
     identical_variations,
     pauli_power_fractions,
     pauli_powers,
@@ -593,3 +595,30 @@ def test_bistatic_angle_is_the_angle_at_the_target():
     assert bistatic_angle_deg([0, 0, 0], rx, target) == pytest.approx(3.0)
     angles = bistatic_angle_deg(np.zeros((2, 3)), [[0, 0, 0], rx], [target, target])
     np.testing.assert_allclose(angles, [0.0, 3.0])
+
+
+def test_circular_basis_of_canonical_targets():
+    # An odd bounce returns in the opposite sense, an even bounce (at any roll) in the same sense
+    np.testing.assert_allclose(
+        circular_basis_matrix(REFERENCE_SPHERE), [[0, 1], [1, 0]], atol=1e-12
+    )
+    for roll in (0.0, 22.5, 45.0):
+        powers = np.abs(circular_basis_matrix(reference_dihedral(roll))) ** 2
+        np.testing.assert_allclose(powers, np.eye(2), atol=1e-12)
+    s = random_matrices((3,))
+    k = pauli_vector(s)
+    sc = circular_basis_matrix(s)
+    np.testing.assert_allclose(sc[..., 0, 1], (k[..., 0] + k[..., 3]) / np.sqrt(2))
+    np.testing.assert_allclose(sc[..., 0, 0], (k[..., 1] - 1j * k[..., 2]) / np.sqrt(2))
+    # A unitary change of basis keeps the span
+    np.testing.assert_allclose(span(sc), span(s))
+
+
+def test_full_power_only_pauli_powers_are_exact_for_non_reciprocal_matrices():
+    s = random_matrices((50,))
+    estimate = full_power_only_pauli_powers(
+        np.abs(s) ** 2,
+        np.abs(diagonal_basis_matrix(s)) ** 2,
+        np.abs(circular_basis_matrix(s)) ** 2,
+    )
+    np.testing.assert_allclose(estimate, np.abs(pauli_vector(s)) ** 2)

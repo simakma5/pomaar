@@ -496,6 +496,23 @@ def diagonal_basis_matrix(scattering_matrix):
     return DIAGONAL_BASIS.T @ scattering_matrix @ DIAGONAL_BASIS
 
 
+# The circular states p_R = (e_H - j e_V) / sqrt(2) and p_L = (e_H + j e_V) / sqrt(2) as the
+# columns of C: IEEE right- and left-hand under AEDT's e^{+jwt}, with H, V and the direction of
+# propagation right-handed (as in the ISO scene frame: H = y, V = z, boresight x)
+CIRCULAR_BASIS = np.array([[1.0, 1.0], [-1j, 1j]]) / np.sqrt(2.0)
+
+
+def circular_basis_matrix(scattering_matrix):
+    """
+    S' = C^T S C in the circular basis C = [p_R, p_L]: [[S_RR, S_RL], [S_LR, S_LL]] with
+    S_qp = p_q^T S p_p (BSA, [rx, tx]). With the Pauli components a, b, c, d (`pauli_vector`),
+    S_RL = (a + d) / sqrt(2), S_LR = (a - d) / sqrt(2), S_RR = (b - j c) / sqrt(2) and
+    S_LL = (b + j c) / sqrt(2): an odd bounce returns in the opposite sense (S_RL, S_LR), an even
+    bounce in the same sense.
+    """
+    return CIRCULAR_BASIS.T @ scattering_matrix @ CIRCULAR_BASIS
+
+
 # Power-only Pauli powers |a|^2, |b|^2, |c|^2 as sums of measured powers, (weight, basis, rx, tx)
 # per term, basis 'hv' for |S_pq|^2 and 'diagonal' for |V_qp|^2 (indices 0 = + and 1 = -).
 # 'one': the research proposal's formulas, one cross-pol channel of each basis (V_-+ and S_HV);
@@ -525,12 +542,42 @@ def power_only_pauli_powers(hv_powers, diagonal_powers, cross_pol="both"):
     (`POWER_ONLY_PAULI_TERMS`; research proposal, eq. pauli-powers-from-powers). The
     differences of powers can make |a|^2 negative.
     """
-    powers = {"hv": np.asarray(hv_powers), "diagonal": np.asarray(diagonal_powers)}
+    powers = {"hv": hv_powers, "diagonal": diagonal_powers}
+    return weighted_power_sums(powers, POWER_ONLY_PAULI_TERMS[cross_pol])
+
+
+# Power-only Pauli powers |a|^2, |b|^2, |c|^2, |d|^2 with circular states as well, terms as in
+# POWER_ONLY_PAULI_TERMS ('circular': |S_qp|^2 of `circular_basis_matrix`, 0 = R, 1 = L). The
+# opposite-sense powers |S_RL|^2 + |S_LR|^2 = |a|^2 + |d|^2 separate |a|^2 from |d|^2, which the
+# linear states see only as |a|^2 - |d|^2: exact for any S, reciprocal or not
+FULL_POWER_ONLY_PAULI_TERMS = (
+    ((0.5, "circular", 0, 1), (0.5, "circular", 1, 0), (0.5, "diagonal", 0, 0),
+     (0.5, "diagonal", 1, 1), (-0.5, "hv", 0, 1), (-0.5, "hv", 1, 0)),
+    ((1.0, "diagonal", 0, 1), (1.0, "diagonal", 1, 0), (0.5, "diagonal", 0, 0),
+     (0.5, "diagonal", 1, 1), (-0.5, "hv", 0, 1), (-0.5, "hv", 1, 0),
+     (-0.5, "circular", 0, 1), (-0.5, "circular", 1, 0)),
+    ((0.5, "hv", 0, 1), (0.5, "hv", 1, 0), (0.5, "diagonal", 0, 0), (0.5, "diagonal", 1, 1),
+     (-0.5, "circular", 0, 1), (-0.5, "circular", 1, 0)),
+    ((0.5, "circular", 0, 1), (0.5, "circular", 1, 0), (-0.5, "diagonal", 0, 0),
+     (-0.5, "diagonal", 1, 1), (0.5, "hv", 0, 1), (0.5, "hv", 1, 0)),
+)  # fmt: skip
+
+
+def full_power_only_pauli_powers(hv_powers, diagonal_powers, circular_powers):
+    """
+    Pauli powers (|a|^2, |b|^2, |c|^2, |d|^2), shape (..., 4), from received powers alone in
+    linear, diagonal and circular states, each (..., 2, 2) indexed [rx, tx]
+    (`FULL_POWER_ONLY_PAULI_TERMS`). Exact for any S, unlike `power_only_pauli_powers`.
+    """
+    powers = {"hv": hv_powers, "diagonal": diagonal_powers, "circular": circular_powers}
+    return weighted_power_sums(powers, FULL_POWER_ONLY_PAULI_TERMS)
+
+
+def weighted_power_sums(powers, components):
+    """One weighted sum of powers per component, (..., n): terms (weight, basis, rx, tx)."""
+    powers = {basis: np.asarray(p) for basis, p in powers.items()}
     return np.stack(
-        [
-            sum(w * powers[basis][..., rx, tx] for w, basis, rx, tx in terms)
-            for terms in POWER_ONLY_PAULI_TERMS[cross_pol]
-        ],
+        [sum(w * powers[basis][..., rx, tx] for w, basis, rx, tx in terms) for terms in components],
         axis=-1,
     )
 
