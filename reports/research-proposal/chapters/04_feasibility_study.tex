@@ -212,7 +212,7 @@ To align with this objective, the following design decisions have been establish
     While acknowledging the superior efficiency of air-filled waveguides, the mature fabrication processes of printed circuits ensure that the large-scale \gls{mimo} array can be produced with consistent tolerances, which is a prerequisite for accurate array manifold calibration.
 
     \item \textbf{Selection of radiating mechanism.}
-    Within the planar domain, the X-band prototype and the first automotive design (Design~1) use the aperture-coupled, centre-fed buried-stripline architecture developed in \cref{sec:preliminary-antenna-design}, scaled to \qtyrange{77}{79}{\giga\hertz} for Design~1.
+    Within the planar domain, the X-band prototype and the first automotive design (Design~1) use the aperture-coupled, centre-fed buried-stripline architecture developed in \cref{sec:preliminary-antenna-design}, scaled to \qtyrangedash{77}{79}{\giga\hertz} for Design~1.
     For the second design (Design~2), the strategy envisions a multi-layer \gls{siw} stack-up as the high-performance contender, a mature compromise offering superior \gls{xpd} and port isolation.
     Specifically, slotted radiation serves as the main mechanism, augmented with parasitic patches on the top layer to shape the individual beam pattern and improve impedance bandwidth, a technique supported by recent studies on hybrid \gls{siw}-patch topologies, such as the works of~\textcite{puskely5GSIWBasedPhased2022,yangMillimeterWaveDualPolarizedDifferentially2020}.
     This approach strikes a balance between the isolation benefits of \gls{siw} and the low profile of printed elements.
@@ -431,15 +431,15 @@ To resolve this conflict, two architectural paths exist: maintaining travelling-
 
 \paragraph{Elevation sub-array gain budget calculation.}
 To establish the required element count $N$ for the elevation sub-array, a link budget analysis was performed based on short-range automotive radar requirements.
-For a target at maximum range $R = \qty{50}{\metre}$ with \gls{rcs} $\sigma = \qty{0}{\dBsm}$ (\qty{1}{\metre\squared}), using a Texas Instruments AWR2243 \gls{mmic} ($P_{\mathrm{Tx}} = \qty{13}{\dBm}$, $F = \qty{12}{\dB}$)~\parencite{texasInstrumentsAwrxCascadedRadar2020}, system losses $L_{\mathrm{sys}} \approx \qty{5}{\dB}$, and FMCW processing gain $G_{\mathrm{proc}} \approx \qtyrange{50}{60}{\dB}$, the required \gls{snr} for reliable detection ($\ge \qty{13}{\dB}$)%
+For a target at maximum range $R = \qty{50}{\metre}$ with \gls{rcs} $\sigma = \qty{0}{\dBsm}$ (\qty{1}{\metre\squared}), using a Texas Instruments AWR2243 \gls{mmic} ($P_{\mathrm{Tx}} = \qty{13}{\dBm}$, $F = \qty{12}{\dB}$)~\parencite{texasInstrumentsAwrxCascadedRadar2020}, system losses $L_{\mathrm{sys}} \approx \qty{5}{\dB}$, and FMCW processing gain $\qty{50}{\dB} \le G_{\mathrm{proc}} \le \qty{60}{\dB}$, the required \gls{snr} for reliable detection ($\ge \qty{13}{\dB}$)%
     \footnote{This value, which can be found in standard literature, such as \textcite{skolnikRadarHandbookThird2008}, represents a standard threshold for reliable \gls{cfar} detection.}
 is expressed via the \gls{fmcw} radar range equation:
 \begin{equation}
     \label{eq:radar-range-equation}
     \text{SNR} = \frac{P_{\mathrm{Tx}} G^2 \lambda_0^2 \sigma}{(4\uppi)^3 R^4 k T_0 F L_{\mathrm{sys}}} G_{\mathrm{proc}} \ge \qty{13}{\dB}.
 \end{equation}
-Evaluating \cref{eq:radar-range-equation} dictates a required sub-array antenna gain of $G \approx \qtyrange{11.5}{13.5}{\dBi}$.
-Assuming an element spacing $d \approx 0.7\lambda_0$, single-element gain $G_{\text{elem}} \approx \qtyrange{5.5}{6.5}{\dBi}$, Taylor/Chebyshev amplitude taper loss $L_{\text{taper}} \approx \qtyrange{0.8}{1.2}{\dB}$, beam broadening factor $B \approx \numrange{1.25}{1.32}$, and feed insertion loss $l_{\text{feed}} \approx \qty{0.15}{\dB/\text{element}}$, the net sub-array gain $G_{\text{array}}$ and \qty{3}{\dB} elevation beamwidth $\theta_{\text{3dB}}$ are modelled as
+Evaluating \cref{eq:radar-range-equation} dictates a required sub-array antenna gain of $\qty{11.5}{\dBi} \le G \le \qty{13.5}{\dBi}$.
+Assuming an element spacing $d \approx 0.7\lambda_0$, single-element gain $\qty{5.5}{\dBi} \le G_{\text{elem}} \le \qty{6.5}{\dBi}$, Taylor/Chebyshev amplitude taper loss $\qty{0.8}{\dB} \le L_{\text{taper}} \le \qty{1.2}{\dB}$, beam broadening factor $1.25 \le B \le 1.32$, and feed insertion loss $l_{\text{feed}} \approx \qty{0.15}{\dB/\text{element}}$, the net sub-array gain $G_{\text{array}}$ and \qty{3}{\dB} elevation beamwidth $\theta_{\text{3dB}}$ are modelled as
 \begin{align}
     \label{eq:array-gain-budget}
     G_{\text{array}} &= G_{\text{elem}} + 10\log_{10}(N) - L_{\text{taper}} - Nl_{\text{feed}},
@@ -725,7 +725,7 @@ Extending the centre conductor probe through all four copper layers enables stan
 The vertical transition is enclosed by ground plane antipads on layers 2 and 4 and a cylindrical cage of vertical ground stitching vias spaced at $\le \lambda_{\mathrm{g}}/10$, forming an artificial coaxial transmission line of characteristic impedance~\parencite{zangwillModernElectrodynamics2012}
 \begin{equation}
     \label{eq:coaxial-via-impedance}
-    Z_0 = \frac{1}{2\uppi}\sqrt{\frac{\mu}{\varepsilon}}\ln\(\frac{D}{d}\) \approx \frac{60}{\sqrt{\varepsilon_{\mathrm{r}}}}\ln\(\frac{D}{d_{\text{SMA}} + 2 t_{\text{PTH}}}\),
+    Z_0 = \frac{1}{2\uppi}\sqrt{\frac{\mu}{\varepsilon}}\ln\paren*{\frac{D}{d}} \approx \frac{60}{\sqrt{\varepsilon_{\mathrm{r}}}}\ln\paren*{\frac{D}{d_{\text{SMA}} + 2 t_{\text{PTH}}}},
 \end{equation}
 where $D$ is the inner diameter of the via cage/antipad and $d = d_{\text{SMA}} + 2t_{\text{PTH}}$ is the effective inner via barrel diameter, where $d_{\text{SMA}} = \qty{1.37}{\milli\metre}$ is the standard diameter of the \gls{sma} centre conductor.
 

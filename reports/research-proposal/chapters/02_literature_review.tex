@@ -1,7 +1,7 @@
 \chapter{Literature review}
 \label{chap:literature-review}
 
-Although the foundational principles of radar polarimetry were established in the late twentieth century for remote sensing, satellite \gls{sar}, and meteorology~\parencite{leePolarimetricRadarImaging2017}, their application to automotive sensors operating in the W-band (\qtyrange{77}{81}{GHz}) represents an emerging research frontier.
+Although the foundational principles of radar polarimetry were established in the late twentieth century for remote sensing, satellite \gls{sar}, and meteorology~\parencite{leePolarimetricRadarImaging2017}, their application to automotive sensors operating in the W-band (\qtyrangedash{77}{81}{GHz}) represents an emerging research frontier.
 In conventional remote sensing, polarimetric decomposition serves as a benchmark for characterizing terrain textures, land cover, and atmospheric hydrometeors under high-altitude, far-field, plane-wave illumination.
 Translating these mathematical representations to automotive radar, however, introduces severe physical constraints: sensors operate at grazing incidence angles near the ground plane, amid intense multipath clutter, within near-to-intermediate field zones, and against dynamic, non-cooperative road users.
 
@@ -33,8 +33,8 @@ In radar applications, polarization serves as an additional dimension for charac
 These transformations provide valuable classification features that are absent in scalar radar measurements~\parencite{leePolarimetricRadarImaging2017}.
 
 \paragraph{Time convention.}
-As common in engineering monographs, this text treats the convention of time as \emph{positive}, meaning that a scalar wave $\psi(\xi,t)$ propagating in the $\xi$ direction is expressed as $\exp\[\ii(\omega t - k\xi)\]$.
-This is in contrast to physics literature, which often adopts a \emph{negative time} convention, leading to $\exp\[\ii(k\xi - \omega t)\]$.
+As common in engineering monographs, this text treats the convention of time as \emph{positive}, meaning that a scalar wave $\psi(\xi,t)$ propagating in the $\xi$ direction is expressed as $\exp\brack{\ii(\omega t - k\xi)}$.
+This is in contrast to physics literature, which often adopts a \emph{negative time} convention, leading to $\exp\brack{\ii(k\xi - \omega t)}$.
 
 
 \subsubsection{Polarization of electromagnetic waves}
@@ -42,17 +42,17 @@ This is in contrast to physics literature, which often adopts a \emph{negative t
 While the full propagation of electromagnetic energy is governed by Maxwell's equations, for radar polarimetry it suffices to consider the solution for a monochromatic plane wave propagating in a direction given by the wave vector $\vec k = k\vec e_k$ with angular frequency $\omega = 2\uppi f$.
 Such electric and magnetic vector fields, $\vec E$ and $\vec B$, trace out an ellipse in the plane perpendicular to the direction of propagation $\vec k$, and can be expressed as~\parencite{zangwillModernElectrodynamics2012}
 \begin{align}
-    \vec E(\vec r, t) &= \vec E_\perp\exp\[\ii(\omega t - \vec k\cdot \vec r)\]
+    \vec E(\vec r, t) &= \vec E_\perp\exp\brack{\ii(\omega t - \vec k\cdot \vec r)}
 &
     &\text{ and }
 &
-    \vec B(\vec r, t) &= \vec B_\perp\exp\[\ii(\omega t - \vec k\cdot \vec r)\],
+    \vec B(\vec r, t) &= \vec B_\perp\exp\brack{\ii(\omega t - \vec k\cdot \vec r)},
 \end{align}
 where $\vec E_\perp = E_1 \vec e_1 + E_2 \vec e_2$ and $c\vec B_\perp = \vec e_k \times \vec E_\perp$ are generally complex amplitude vectors lying in the plane perpendicular to $\vec k$, given by the orthonormal basis vectors $\vec e_1$ and $\vec e_2$.
 The physical fields of a monochromatic plane wave are the \emph{real parts} of these expressions.
 Focusing on the electric field component, we have
 \begin{align}
-    \vec E(\vec r,t) = \begin{bmatrix} |E_1|\exp(\ii\delta_1) \\ |E_2|\exp(\ii\delta_2) \end{bmatrix} \exp\[\ii(\omega t - \vec k\cdot \vec r)\],
+    \vec E(\vec r,t) = \begin{bmatrix} |E_1|\exp(\ii\delta_1) \\ |E_2|\exp(\ii\delta_2) \end{bmatrix} \exp\brack{\ii(\omega t - \vec k\cdot \vec r)},
 \end{align}
 where $\delta_1$ and $\delta_2$ denote the phase offsets of the orthogonal components $E_1$ and $E_2$, respectively.
 The choice of the transverse basis vectors is arbitrary; however, in radar applications, it is customary to select the horizontal and vertical directions with respect to the established coordinate system.
@@ -85,8 +85,8 @@ In this representation, the diagonal elements correspond to the \emph{co-polar} 
 Furthermore, under the assumption of reciprocity in a linear, time-invariant medium, the scattering matrix is symmetric, yielding
 \begin{align}
     \vec S = \exp(\ii\phi_{11}) \begin{bmatrix}
-        |S_{11}| & |S_{12}|\exp\[\ii(\phi_{12} - \phi_{11})\] \\
-        |S_{12}|\exp\[\ii(\phi_{12} - \phi_{11})\] & |S_{22}|\exp\[\ii(\phi_{22} - \phi_{11})\]
+        |S_{11}| & |S_{12}|\exp\brack{\ii(\phi_{12} - \phi_{11})} \\
+        |S_{12}|\exp\brack{\ii(\phi_{12} - \phi_{11})} & |S_{22}|\exp\brack{\ii(\phi_{22} - \phi_{11})}
     \end{bmatrix}.
 \end{align}
 The absolute phase term $\exp(\ii\phi_{11})$ is not considered an independent parameter since it represents an arbitrary value given by the target range.
@@ -603,14 +603,14 @@ In dynamic driving scenarios, tracking these physical power components across ra
 
 While the target decomposition theorems discussed in~\cref{sec:target-decomposition} offer rigorous physical interpretations of the scattering mechanisms, their computational complexity -- requiring eigenvalue decomposition of the $3\times3$ coherency matrix for every resolution cell -- is demanding for real-time automotive processing on embedded hardware, although not a fundamental obstacle.
 Consequently, simple polarimetric descriptors -- originally developed for hydrometeor classification~\parencite{bringiPolarimetricDopplerWeather2001} based on power ratios and correlation coefficients -- can offer low-complexity proxies for target classification.
-However, the translation of these metrics from meteorological bands (S/C/X-band) to automotive millimetre-wave frequencies (\qtyrange{77}{81}{GHz}) requires careful consideration of wavelength-scale roughness and system limitations.
+However, the translation of these metrics from meteorological bands (S/C/X-band) to automotive millimetre-wave frequencies (\qtyrangedash{77}{81}{GHz}) requires careful consideration of wavelength-scale roughness and system limitations.
 
 \paragraph{Differential reflectivity.}
 Perhaps the most fundamental polarimetric ratio, differential reflectivity quantifies the power imbalance between horizontal and vertical polarizations.
 It is defined logarithmically as
 \begin{align}
     \label{eq:differential-reflectivity}
-    Z_\mathrm{DR} = 10\log_{10}\(\frac{\langle |S_\HH|^2 \rangle}{\langle |S_\VV|^2 \rangle}\).
+    Z_\mathrm{DR} = 10\log_{10}\paren*{\frac{\langle |S_\HH|^2 \rangle}{\langle |S_\VV|^2 \rangle}}.
 \end{align}
 In meteorology, this metric serves as a feature for classifying raindrop oblateness.
 In the automotive context, $Z_\mathrm{DR}$ provides a measure of the target's geometric orientation.
@@ -623,9 +623,9 @@ The \gls{ldr} measures the system's ability to detect cross-polarized energy rel
 For the horizontal-vertical polarization basis, it is defined as
 \begin{align}
     \label{eq:linear-depolarization-ratio}
-    \mathrm{LDR}_\H &= 10\log_{10}\(\frac{\langle |S_\HV|^2 \rangle}{\langle |S_\HH|^2 \rangle}\),
+    \mathrm{LDR}_\H &= 10\log_{10}\paren*{\frac{\langle |S_\HV|^2 \rangle}{\langle |S_\HH|^2 \rangle}},
 &
-    \mathrm{LDR}_\V &= 10\log_{10}\(\frac{\langle |S_\VH|^2 \rangle}{\langle |S_\VV|^2 \rangle}\).
+    \mathrm{LDR}_\V &= 10\log_{10}\paren*{\frac{\langle |S_\VH|^2 \rangle}{\langle |S_\VV|^2 \rangle}}.
 \end{align}
 An ideal monostatic radar observing a sphere or a flat plate at normal incidence results in zero cross-polarization ($\mathrm{LDR} \to -\infty$).
 In contrast, complex targets with intricate geometries, such as bicycles, induce significant depolarization due to multiple scattering and non-orthogonal structural components~\parencite{bouwmeesterClassificationDynamicVulnerable2025}.
@@ -663,7 +663,7 @@ This spatial-Doppler distribution of polarimetric ratios captures localized limb
 \label{sec:frontend}
 
 The antenna element serves as the fundamental physical interface of the radar sensor, defining the initial boundary conditions for signal fidelity.
-In the context of polarimetric \gls{mimo} automotive radar operating in the \qtyrange{77}{81}{GHz} band, the antenna design is governed by a stringent conflict between electromagnetic purity and mass-producibility.
+In the context of polarimetric \gls{mimo} automotive radar operating in the \qtyrangedash{77}{81}{GHz} band, the antenna design is governed by a stringent conflict between electromagnetic purity and mass-producibility.
 While the synthesis of large virtual apertures relies on the placement of these elements, the quality of the polarimetric information is determined by the individual element's ability to maintain orthogonal polarization states over a wide \gls{fov}.
 
 Achieving high \gls{xpd} at millimetre-wave frequencies is notoriously difficult, particularly when constrained by the low-profile, cost-sensitive packaging requirements of the automotive industry.
@@ -863,7 +863,7 @@ Originally developed to overcome the narrow bandwidth of standard patch antennas
 By combining a planar electric dipole with a complementary magnetic dipole (typically synthesized via shorted patches or via-fenced slots), \glspl{med} function effectively as Huygens sources.
 
 This complementary excitation yields two distinct advantages for automotive sensing.
-First, it achieves wide impedance bandwidths (usually over \qty{20}{\percent}), easily covering the full \qtyrange{76}{81}{GHz} band required for high-resolution 4D imaging~\parencite{li60GHzDualPolarizedTwoDimensional2016}.
+First, it achieves wide impedance bandwidths (usually over \qty{20}{\percent}), easily covering the full \qtyrangedash{76}{81}{GHz} band required for high-resolution 4D imaging~\parencite{li60GHzDualPolarizedTwoDimensional2016}.
 Second, and more critically for polarimetry, \glspl{med} exhibit nearly identical E- and H-plane radiation patterns with low cross-polarization.
 This pattern symmetry ensures that the radar's \enquote{view} of a target is consistent regardless of polarization orientation, potentially simplifying the calibration matrices required for precise \gls{doa} estimation.
 
